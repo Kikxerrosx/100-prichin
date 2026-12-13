@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 причин, почему я тебя люблю ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #350000, #100000 55%, #000);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    position: absolute;
+    top: 5%;
+    text-align: center;
+    color: #ff3333;
+    font-size: clamp(22px, 4vw, 36px);
+    text-shadow: 0 0 15px red;
+    z-index: 5;
+    padding: 0 12px;
+}
+
+.scene {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.heart {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background: #c90020;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 35px #ff001e,
+                0 0 80px #990015;
+    animation: beat 1.4s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: #c90020;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -110px;
+    left: 0;
+}
+
+.heart::after {
+    left: 110px;
+    top: 0;
+}
+
+@keyframes beat {
+    0%, 100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.09); }
+}
+
+.content {
+    position: absolute;
+    z-index: 4;
+    width: 210px;
+    text-align: center;
+    transform: translateY(8px);
+    padding: 10px;
+}
+
+.counter {
+    font-size: 13px;
+    color: #ffdada;
+    margin-bottom: 12px;
+}
+
+.reason {
+    font-size: 17px;
+    line-height: 1.4;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 1px 5px #500000;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+button {
+    background: #240000;
+    color: white;
+    border: 1px solid #ff5555;
+    padding: 8px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 12px;
+}
+
+button:hover {
+    background: #ff002b;
+    box-shadow: 0 0 15px red;
+    transform: scale(1.08);
+}
+
+.bat {
+    position: absolute;
+    color: #080000;
+    font-size: 38px;
+    text-shadow: 0 0 8px #ff0000;
+    animation: fly 8s linear infinite;
+    z-index: 2;
+}
+
+@keyframes fly {
+    0% { transform: translate(-100px, 0) rotate(-15deg); }
+    25% { transform: translate(100px, -90px) rotate(15deg); }
+    50% { transform: translate(250px, 30px) rotate(-10deg); }
+    75% { transform: translate(100px, 100px) rotate(15deg); }
+    100% { transform: translate(-100px, 0) rotate(-15deg); }
+}
+
+.flying-heart {
+    position: absolute;
+    color: #ff002b;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 12px red;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% {
+        transform: translateY(-120px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.final {
+    font-size: 15px;
+    color: white;
+}
+
+@media(max-width: 500px) {
+    .scene {
+        transform: scale(.85);
+    }
+    h1 {
+        top: 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ 100 причин, почему я тебя люблю ❤️</h1>
+
+<div class="scene">
+    <div class="heart"></div>
+
+    <div class="content">
+        <div class="counter" id="counter">Причина 1 из 100</div>
+        <div class="reason" id="reason">
+            За твою прекрасную улыбку ❤️
+        </div>
+
+        <div class="buttons">
+            <button onclick="next()">Далее ❯</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const reasons = [
+"За твою прекрасную улыбку ❤️",
+"За твой красивый взгляд.",
+"За то, что ты есть в моей жизни.",
+"За твою доброту.",
+"За твой голос.",
+"За твой смех.",
+"За то, что с тобой мне спокойно.",
+"За твои объятия.",
+"За твою нежность.",
+"За то, что ты делаешь меня счастливее.",
+"За каждое твоё сообщение.",
+"За твои милые привычки.",
+"За то, как ты смотришь на меня.",
+"За твою искренность.",
+"За то, что ты особенный человек.",
+"За твоё чувство юмора.",
+"За то, что можешь поднять мне настроение.",
+"За наши разговоры.",
+"За наши воспоминания.",
+"За то, что понимаешь меня.",
+"За твою заботу.",
+"За твою поддержку.",
+"За то, что рядом с тобой я могу быть собой.",
+"За твои поцелуи.",
+"За твою красоту.",
+"За то, что ты умеешь удивлять.",
+"За твои комплименты.",
+"За твою душу.",
+"За то, что ты мой любимый человек.",
+"За каждую минуту рядом с тобой.",
+"За то, что ты заставляешь меня улыбаться.",
+"За твою улыбку по утрам.",
+"За твою непосредственность.",
+"За твои маленькие знаки внимания.",
+"За то, что скучаешь по мне.",
+"За твоё тепло.",
+"За то, что с тобой время летит незаметно.",
+"За твою честность.",
+"За то, что ты умеешь слушать.",
+"За твои мечты.",
+"За то, что ты вдохновляешь меня.",
+"За наши общие шутки.",
+"За твою индивидуальность.",
+"За то, что ты не похож ни на кого.",
+"За то, что ты делаешь обычные дни особенными.",
+"За твою ласку.",
+"За твои милые слова.",
+"За то, что ты мой человек.",
+"За твои объятия, в которых хочется остаться навсегда.",
+"За то, что я могу тебе доверять.",
+"За твои глаза.",
+"За твою улыбку, когда ты счастлив.",
+"За то, что ты принимаешь меня.",
+"За твою нежную сторону.",
+"За твою силу.",
+"За то, что ты умеешь быть рядом.",
+"За все наши маленькие моменты.",
+"За то, что ты делаешь мой мир ярче.",
+"За то, что я думаю о тебе.",
+"За то, что ты мне дорог.",
+"За твоё присутствие.",
+"За твою неповторимость.",
+"За то, что ты умеешь любить.",
+"За то, что с тобой хочется мечтать.",
+"За твоё внимание.",
+"За твои смешные выходки.",
+"За твою заботу обо мне.",
+"За то, что ты мой любимый повод улыбаться.",
+"За то, что ты делаешь меня лучше.",
+"За то, что ты мой маленький космос.",
+"За то, что мне нравится всё в тебе.",
+"За каждое наше свидание.",
+"За каждое наше прикосновение.",
+"За то, что ты даришь мне эмоции.",
+"За то, что рядом с тобой уютно.",
+"За твою непредсказуемость.",
+"За то, что ты умеешь удивлять.",
+"За твоё терпение.",
+"За то, что ты веришь в меня.",
+"За то, что ты делаешь меня счастливым человеком.",
+"За то, что мне хочется делиться с тобой всем.",
+"За твои милые сообщения.",
+"За то, что ты мой самый любимый человек.",
+"За то, что даже молчать с тобой приятно.",
+"За наши планы.",
+"За наши мечты о будущем.",
+"За то, что ты всегда в моих мыслях.",
+"За то, что ты делаешь моё сердце счастливым.",
+"За твою магию.",
+"За то, что ты мой самый красивый случай.",
+"За то, что я выбираю тебя.",
+"За все моменты, которые ещё впереди.",
+"За то, что ты — это ты.",
+"За то, что мне не нужен никто другой.",
+"За то, что ты моё счастье.",
+"За то, что я могу называть тебя любимым человеком.",
+"За то, что каждый день с тобой особенный.",
+"За то, что моё сердце выбирает тебя.",
+"И просто за то, что я тебя люблю. ❤️"
+];
+
+let current = 0;
+
+function showReason() {
+    document.getElementById("reason").textContent =
+        reasons[current];
+
+    document.getElementById("counter").textContent =
+        `Причина ${current + 1} из 100`;
+}
+
+function next() {
+    if (current < 99) {
+        current++;
+        showReason();
+    } else {
+        current = 0;
+        showReason();
+    }
+}
+
+function prev() {
+    current = (current - 1 + 100) % 100;
+    showReason();
+}
+
+// Летающие сердечки
+for (let i = 0; i < 22; i++) {
+    let heart = document.createElement("div");
+    heart.className = "flying-heart";
+    heart.innerHTML = Math.random() > .5 ? "♥" : "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (7 + Math.random() * 12) + "s";
+    heart.style.animationDelay = Math.random() * 12 + "s";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+}
+
+// Летучие мышки
+for (let i = 0; i < 7; i++) {
+    let bat = document.createElement("div");
+    bat.className = "bat";
+    bat.innerHTML = "🦇";
+    bat.style.left = Math.random() * 90 + "vw";
+    bat.style.top = Math.random() * 90 + "vh";
+    bat.style.animationDuration = (6 + Math.random() * 8) + "s";
+    bat.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(bat);
+}
+
+showReason();
+</script>
+
+</body>
+</html>
