@@ -197,6 +197,12 @@ button:hover {
     <div class="heart"></div>
 
     <div class="content">
+         <button id="message-btn" style="margin-top: 20px; font-size: 14px; padding: 10px 20px;">💌 Послание</button>
+        <div id="love-message" style="display: none; margin-top: 15px; color: #fff; background: rgba(255,0,60,0.2); padding: 15px; border-radius: 10px; border: 1px solid #ff003c;">
+             «Ведь я так люблю твои глаза. <br>
+            Твою любовь, чтоб навеки, как солнце. Твою любовь, твои глаза, твои глаза» <br>
+             <span style="font-size: 12px; color: #ffb3c6;">— Джизус, «Твои глаза»</span>
+        </div>
         <div class="counter" id="counter">Причина 1 из 100</div>
         <div class="reason" id="reason">
             За твою прекрасную улыбку ❤️
@@ -361,6 +367,20 @@ for (let i = 0; i < 7; i++) {
 }
 
 showReason();
+        const messageBtn = document.getElementById('message-btn');
+        const loveMessage = document.getElementById('love-message');
+
+        if (messageBtn && loveMessage) {
+            messageBtn.addEventListener('click', () => {
+                if (loveMessage.style.display === 'none' || loveMessage.style.display === '') {
+                    loveMessage.style.display = 'block';
+                    messageBtn.textContent = '💌 Скрыть послание';
+                } else {
+                    loveMessage.style.display = 'none';
+                    messageBtn.textContent = '💌 Послание';
+                }
+            });
+        }
 </script>
 
 </body>
