@@ -242,7 +242,8 @@ button:hover {
     text-shadow: 0 0 8px #ff0000;
     animation: fly 8s linear infinite;
     z-index: 2;
-    opacity: 0; /* Плавное появление */
+    opacity: 0;
+    pointer-events: none;
 }
 
 @keyframes fly {
@@ -261,7 +262,7 @@ button:hover {
     animation: floatUp linear infinite;
     text-shadow: 0 0 12px red;
     z-index: 1;
-    opacity: 0; /* Плавное появление */
+    opacity: 0;
 }
 
 @keyframes floatUp {
@@ -366,15 +367,12 @@ button:hover {
 </div>
 
 <script>
-// ==========================================
-// ЛОГИКА ЗАСТАВКИ
-// ==========================================
 const introScreen = document.getElementById('intro-screen');
 const mainContent = document.getElementById('main-content');
 const enterBtn = document.getElementById('enter-btn');
 const introHeartsContainer = document.getElementById('intro-hearts');
 
-// Создаем падающие сердечки для заставки
+// Сердечки для заставки
 for (let i = 0; i < 30; i++) {
     let heart = document.createElement('div');
     heart.classList.add('intro-heart');
@@ -393,9 +391,6 @@ enterBtn.addEventListener('click', () => {
     startMainAnimations();
 });
 
-// ==========================================
-// ОСНОВНОЙ СКРИПТ
-// ==========================================
 function startMainAnimations() {
     const reasons = [
         "За твою прекрасную улыбку❤️",
@@ -518,7 +513,7 @@ function startMainAnimations() {
 
     window.showReason();
 
-    // Летающие сердечки (с плавным появлением)
+    // Летающие сердечки (начинают за экраном снизу)
     for (let i = 0; i < 22; i++) {
         let heart = document.createElement("div");
         heart.className = "flying-heart";
@@ -527,14 +522,11 @@ function startMainAnimations() {
         heart.style.animationDuration = (7 + Math.random() * 12) + "s";
         heart.style.animationDelay = Math.random() * 12 + "s";
         heart.style.fontSize = (12 + Math.random() * 20) + "px";
-        
-        heart.style.transition = "opacity 1s";
-        heart.style.opacity = "0";
+        heart.style.opacity = "1"; // Явно устанавливаем видимость
         document.body.appendChild(heart);
-        setTimeout(() => { heart.style.opacity = "1"; }, 100);
     }
 
-    // Летучие мышки (с плавным появлением)
+    // Летучие мышки (начинают за экраном и не висят в начале)
     for (let i = 0; i < 7; i++) {
         let bat = document.createElement("div");
         bat.className = "bat";
@@ -543,11 +535,8 @@ function startMainAnimations() {
         bat.style.top = Math.random() * 90 + "vh";
         bat.style.animationDuration = (6 + Math.random() * 8) + "s";
         bat.style.animationDelay = Math.random() * 5 + "s";
-        
-        bat.style.transition = "opacity 1s";
-        bat.style.opacity = "0";
+        bat.style.opacity = "1";
         document.body.appendChild(bat);
-        setTimeout(() => { bat.style.opacity = "1"; }, 100);
     }
 
     // Кнопка "Послание"
