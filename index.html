@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -22,6 +21,118 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* =========================================
+   ЭКРАН ЗАСТАВКИ (ИНТРО)
+   ========================================= */
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9999; /* Поверх всего */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, visibility 1s;
+}
+
+#intro-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Текст на заставке */
+.intro-text {
+    font-size: clamp(24px, 5vw, 40px);
+    color: #ff3333;
+    text-align: center;
+    text-shadow: 0 0 20px red, 0 0 40px #990015;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 2s forwards ease-out;
+    padding: 0 20px;
+    line-height: 1.4;
+}
+
+/* Сердечки, которые падают на заставке */
+.intro-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.intro-heart {
+    position: absolute;
+    color: #ff002b;
+    font-size: 20px;
+    text-shadow: 0 0 10px red;
+    animation: fallDown linear infinite;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fallDown {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Кнопка "Открыть" */
+#enter-btn {
+    background: transparent;
+    color: #ffb3c6;
+    border: 2px solid #ff5555;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,0,60,0.5);
+    opacity: 0;
+    animation: fadeIn 1s 2.5s forwards ease-in;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#enter-btn:hover {
+    background: #ff002b;
+    color: white;
+    box-shadow: 0 0 30px red;
+    transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* =========================================
+   ОСНОВНОЙ САЙТ (скрыт до клика)
+   ========================================= */
+#main-content {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#main-content.visible {
+    opacity: 1;
 }
 
 h1 {
@@ -159,7 +270,7 @@ button:hover {
     100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
 }
 
-/* Стили для кнопки послания (прибита к низу экрана) */
+/* Кнопка послания (как мы делали раньше) */
 .message-container {
     position: fixed;
     bottom: 20px;
@@ -213,193 +324,243 @@ button:hover {
 
 <body>
 
-<h1>❤️ 100 причин, почему я тебя люблю ❤️</h1>
-
-<div class="scene">
-    <div class="heart"></div>
-
-    <div class="content">
-        <div class="counter" id="counter">Причина 1 из 100</div>
-        <div class="reason" id="reason">
-            За твою прекрасную улыбку ❤️
-        </div>
-
-        <div class="buttons">
-            <button onclick="next()">Далее ❯</button>
-        </div>
+<!-- ЗАСТАВКА -->
+<div id="intro-screen">
+    <div class="intro-hearts" id="intro-hearts"></div>
+    <div class="intro-text">
+        Дорогой Кирочке...<br>
+        <span style="font-size: 0.6em; color: #ffb3c6;">(нажми, чтобы открыть)</span>
     </div>
+    <button id="enter-btn">Открыть ❤️</button>
 </div>
 
-<!-- Кнопка "Послание" теперь прибита к низу экрана -->
-<div class="message-container">
-    <button id="message-btn">💌 Послание</button>
-    <div id="love-message">
-        «Ведь я так люблю твои глаза. <br>
-        Твою любовь, чтоб навеки, как солнце. Твою любовь, твои глаза, твои глаза» <br>
-        <span style="font-size: 12px; color: #ffb3c6;">— Джизус, «Твои глаза»</span>
+<!-- ОСНОВНОЙ САЙТ -->
+<div id="main-content">
+    <h1>❤️ 100 причин, почему я тебя люблю ❤️</h1>
+
+    <div class="scene">
+        <div class="heart"></div>
+
+        <div class="content">
+            <div class="counter" id="counter">Причина 1 из 100</div>
+            <div class="reason" id="reason">
+                За твою прекрасную улыбку ❤️
+            </div>
+
+            <div class="buttons">
+                <button onclick="next()">Далее ❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка "Послание" -->
+    <div class="message-container">
+        <button id="message-btn">💌 Послание</button>
+        <div id="love-message">
+            «Ведь я так люблю твои глаза. <br>
+            Твою любовь, чтоб навеки, как солнце. Твою любовь, твои глаза, твои глаза» <br>
+            <span style="font-size: 12px; color: #ffb3c6;">— Джизус, «Твои глаза»</span>
+        </div>
     </div>
 </div>
 
 <script>
-const reasons = [
-"За твою прекрасную улыбку❤️",
-"За твой красивый взгляд",
-"За то, что ты есть в моей жизни",
-"За твою доброту",
-"За твой прекрасный голос",
-"За твой смех(самое лучшее что я слышал в жизни)",
-"За то, что с тобой мне спокойно",
-"За твои объятия",
-"За твою нежность",
-"За то, что ты делаешь меня счастливее",
-"За каждое твоё сообщение",
-"За твои милые привычки",
-"За то, как ты смотришь на меня",
-"За твою искренность",
-"За то, что ты особенный человек(самый главный в жизни)",
-"За каждое твоё *доброе утро*",
-"За то, что можешь поднять мне настроение",
-"За наши разговоры",
-"За наши воспоминания",
-"За то, что понимаешь меня",
-"За твою заботу",
-"За твою поддержку",
-"За то, что рядом с тобой я могу быть собой",
-"За твои поцелуи",
-"За твою красоту",
-"За то, что ты умеешь удивлять",
-"За каждые твои *спокойной ночи*",
-"За твою душу",
-"За то, что ты мой самый любимый человек",
-"За каждую минуту рядом с тобой",
-"За то, что ты заставляешь меня улыбаться",
-"За наши с тобой муамуамуа",
-"За твою индивидуальность",
-"За твой стиль",
-"За то, что принимаешь меня, таким какой я есть",
-"За твоё тепло",
-"За то, что с тобой время летит незаметно",
-"За твою честность",
-"За то, что ты такая миленькая",
-"За твои мечты",
-"За то, что ты вдохновляешь меня",
-"За наши общие шутки и локальщину",
-"За твоё внимание",
-"За то, что ты не похожа ни на кого",
-"За то, что ты делаешь обычные дни особенными",
-"За твою ласку",
-"За твои милые слова",
-"За то, что ты мой человек",
-"За твои объятия, в которых хочется остаться навсегда",
-"За то, что я могу тебе доверять",
-"За твои глаза",
-"За твою улыбку, когда ты счастлива",
-"За то, что ты такая смелая",
-"За твою нежную сторону",
-"За твою силу и волю",
-"За то, что ты умеешь быть рядом",
-"За все наши маленькие моменты вместе",
-"За то, что ты делаешь мой мир ярче",
-"За то, что я думаю о тебе(чаще, чем может показаться)",
-"За то, что ты мне дорога",
-"За твоё присутствие",
-"За твои открыточки",
-"За то, что ты меня любишь",
-"За то, что с тобой хочется мечтать",
-"За твое время, которое ты тратишь на меня",
-"За твой милый смех над шутками, которые ты вспоминаешь в самый рандомный момент",
-"За твою заботу обо мне",
-"За то, что ты мой любимый повод улыбаться",
-"За то, что ты делаешь меня лучше",
-"За то, что ты мой маленький космос",
-"За то, что мне нравится всё в тебе",
-"За каждое наше свидание",
-"За каждое наше прикосновение",
-"За то, что ты даришь мне такие яркие эмоции",
-"За то, что рядом с тобой уютно",
-"За твою непредсказуемость",
-"За то, что ты самый уникальный человек в моей жизни",
-"За твоё терпение",
-"За то, что ты веришь в меня",
-"За то, что ты делаешь меня счастливым человеком",
-"За то, что мне хочется делиться с тобой всем",
-"За твои милые сообщения",
-"За то, что ты мой самый любимый человек",
-"За то, что даже молчать с тобой приятно",
-"За наши планы",
-"За МЕГА-ШМЕГА",
-"За то, что ты всегда в моих мыслях",
-"За то, что ты делаешь моё сердце счастливым",
-"За твою магию",
-"За то, что ты мой самый красивый повод продолжать тебя добиваться",
-"За то, что тыкая милашка, хихи",
-"За все моменты, которые ещё впереди",
-"За то, что ты — это ты",
-"За то, что мне не нужен никто другой, кроме тебя",
-"За то, что ты моё счастье",
-"За то, что ты моя любимка и без тебя все не то",
-"За то, что доверяешь мне",
-"За то, что моё сердце выбирает тебя, каждый день, каждую минуту, каждую секунду",
-"И просто за то, что я тебя люблю. ❤️"
-];
+// ==========================================
+// ЛОГИКА ЗАСТАВКИ
+// ==========================================
+const introScreen = document.getElementById('intro-screen');
+const mainContent = document.getElementById('main-content');
+const enterBtn = document.getElementById('enter-btn');
+const introHeartsContainer = document.getElementById('intro-hearts');
 
-let current = 0;
-
-function showReason() {
-    document.getElementById("reason").textContent = reasons[current];
-    document.getElementById("counter").textContent = `Причина ${current + 1} из 100`;
-}
-
-function next() {
-    if (current < 99) {
-        current++;
-        showReason();
-    } else {
-        current = 0;
-        showReason();
-    }
-}
-
-// Летающие сердечки
-for (let i = 0; i < 22; i++) {
-    let heart = document.createElement("div");
-    heart.className = "flying-heart";
+// Создаем падающие сердечки для заставки
+for (let i = 0; i < 30; i++) {
+    let heart = document.createElement('div');
+    heart.classList.add('intro-heart');
     heart.innerHTML = Math.random() > .5 ? "♥" : "❤";
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (7 + Math.random() * 12) + "s";
-    heart.style.animationDelay = Math.random() * 12 + "s";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
     heart.style.fontSize = (12 + Math.random() * 20) + "px";
-    document.body.appendChild(heart);
+    introHeartsContainer.appendChild(heart);
 }
 
-// Летучие мышки
-for (let i = 0; i < 7; i++) {
-    let bat = document.createElement("div");
-    bat.className = "bat";
-    bat.innerHTML = "🦇";
-    bat.style.left = Math.random() * 90 + "vw";
-    bat.style.top = Math.random() * 90 + "vh";
-    bat.style.animationDuration = (6 + Math.random() * 8) + "s";
-    bat.style.animationDelay = Math.random() * 5 + "s";
-    document.body.appendChild(bat);
-}
+// Клик по кнопке "Открыть"
+enterBtn.addEventListener('click', () => {
+    // Скрываем заставку
+    introScreen.classList.add('hidden');
+    
+    // Показываем основной сайт
+    mainContent.classList.add('visible');
+    
+    // Запускаем основной скрипт (сердечки и мыши), который был скрыт
+    startMainAnimations();
+});
 
-showReason();
+// ==========================================
+// ОСНОВНОЙ СКРИПТ (Запускается после клика)
+// ==========================================
+function startMainAnimations() {
+    const reasons = [
+        "За твою прекрасную улыбку❤️",
+        "За твой красивый взгляд",
+        "За то, что ты есть в моей жизни",
+        "За твою доброту",
+        "За твой прекрасный голос",
+        "За твой смех(самое лучшее что я слышал в жизни)",
+        "За то, что с тобой мне спокойно",
+        "За твои объятия",
+        "За твою нежность",
+        "За то, что ты делаешь меня счастливее",
+        "За каждое твоё сообщение",
+        "За твои милые привычки",
+        "За то, как ты смотришь на меня",
+        "За твою искренность",
+        "За то, что ты особенный человек(самый главный в жизни)",
+        "За каждое твоё *доброе утро*",
+        "За то, что можешь поднять мне настроение",
+        "За наши разговоры",
+        "За наши воспоминания",
+        "За то, что понимаешь меня",
+        "За твою заботу",
+        "За твою поддержку",
+        "За то, что рядом с тобой я могу быть собой",
+        "За твои поцелуи",
+        "За твою красоту",
+        "За то, что ты умеешь удивлять",
+        "За каждые твои *спокойной ночи*",
+        "За твою душу",
+        "За то, что ты мой самый любимый человек",
+        "За каждую минуту рядом с тобой",
+        "За то, что ты заставляешь меня улыбаться",
+        "За наши с тобой муамуамуа",
+        "За твою индивидуальность",
+        "За твой стиль",
+        "За то, что принимаешь меня, таким какой я есть",
+        "За твоё тепло",
+        "За то, что с тобой время летит незаметно",
+        "За твою честность",
+        "За то, что ты такая миленькая",
+        "За твои мечты",
+        "За то, что ты вдохновляешь меня",
+        "За наши общие шутки и локальщину",
+        "За твоё внимание",
+        "За то, что ты не похожа ни на кого",
+        "За то, что ты делаешь обычные дни особенными",
+        "За твою ласку",
+        "За твои милые слова",
+        "За то, что ты мой человек",
+        "За твои объятия, в которых хочется остаться навсегда",
+        "За то, что я могу тебе доверять",
+        "За твои глаза",
+        "За твою улыбку, когда ты счастлива",
+        "За то, что ты такая смелая",
+        "За твою нежную сторону",
+        "За твою силу и волю",
+        "За то, что ты умеешь быть рядом",
+        "За все наши маленькие моменты вместе",
+        "За то, что ты делаешь мой мир ярче",
+        "За то, что я думаю о тебе(чаще, чем может показаться)",
+        "За то, что ты мне дорога",
+        "За твоё присутствие",
+        "За твои открыточки",
+        "За то, что ты меня любишь",
+        "За то, что с тобой хочется мечтать",
+        "За твое время, которое ты тратишь на меня",
+        "За твой милый смех над шутками, которые ты вспоминаешь в самый рандомный момент",
+        "За твою заботу обо мне",
+        "За то, что ты мой любимый повод улыбаться",
+        "За то, что ты делаешь меня лучше",
+        "За то, что ты мой маленький космос",
+        "За то, что мне нравится всё в тебе",
+        "За каждое наше свидание",
+        "За каждое наше прикосновение",
+        "За то, что ты даришь мне такие яркие эмоции",
+        "За то, что рядом с тобой уютно",
+        "За твою непредсказуемость",
+        "За то, что ты самый уникальный человек в моей жизни",
+        "За твоё терпение",
+        "За то, что ты веришь в меня",
+        "За то, что ты делаешь меня счастливым человеком",
+        "За то, что мне хочется делиться с тобой всем",
+        "За твои милые сообщения",
+        "За то, что ты мой самый любимый человек",
+        "За то, что даже молчать с тобой приятно",
+        "За наши планы",
+        "За МЕГА-ШМЕГА",
+        "За то, что ты всегда в моих мыслях",
+        "За то, что ты делаешь моё сердце счастливым",
+        "За твою магию",
+        "За то, что ты мой самый красивый повод продолжать тебя добиваться",
+        "За то, что тыкая милашка, хихи",
+        "За все моменты, которые ещё впереди",
+        "За то, что ты — это ты",
+        "За то, что мне не нужен никто другой, кроме тебя",
+        "За то, что ты моё счастье",
+        "За то, что ты моя любимка и без тебя все не то",
+        "За то, что доверяешь мне",
+        "За то, что моё сердце выбирает тебя, каждый день, каждую минуту, каждую секунду",
+        "И просто за то, что я тебя люблю. ❤️"
+    ];
 
-// Логика для кнопки "Послание"
-const messageBtn = document.getElementById('message-btn');
-const loveMessage = document.getElementById('love-message');
+    let current = 0;
 
-if (messageBtn && loveMessage) {
-    messageBtn.addEventListener('click', () => {
-        if (loveMessage.style.display === 'none' || loveMessage.style.display === '') {
-            loveMessage.style.display = 'block';
-            messageBtn.textContent = '💌 Скрыть послание';
+    window.showReason = function() {
+        document.getElementById("reason").textContent = reasons[current];
+        document.getElementById("counter").textContent = `Причина ${current + 1} из 100`;
+    };
+
+    window.next = function() {
+        if (current < 99) {
+            current++;
+            window.showReason();
         } else {
-            loveMessage.style.display = 'none';
-            messageBtn.textContent = '💌 Послание';
+            current = 0;
+            window.showReason();
         }
-    });
+    };
+
+    window.showReason();
+
+    // Летающие сердечки
+    for (let i = 0; i < 22; i++) {
+        let heart = document.createElement("div");
+        heart.className = "flying-heart";
+        heart.innerHTML = Math.random() > .5 ? "♥" : "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (7 + Math.random() * 12) + "s";
+        heart.style.animationDelay = Math.random() * 12 + "s";
+        heart.style.fontSize = (12 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+    }
+
+    // Летучие мышки
+    for (let i = 0; i < 7; i++) {
+        let bat = document.createElement("div");
+        bat.className = "bat";
+        bat.innerHTML = "🦇";
+        bat.style.left = Math.random() * 90 + "vw";
+        bat.style.top = Math.random() * 90 + "vh";
+        bat.style.animationDuration = (6 + Math.random() * 8) + "s";
+        bat.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(bat);
+    }
+
+    // Логика для кнопки "Послание"
+    const messageBtn = document.getElementById('message-btn');
+    const loveMessage = document.getElementById('love-message');
+
+    if (messageBtn && loveMessage) {
+        messageBtn.addEventListener('click', () => {
+            if (loveMessage.style.display === 'none' || loveMessage.style.display === '') {
+                loveMessage.style.display = 'block';
+                messageBtn.textContent = '💌 Скрыть послание';
+            } else {
+                loveMessage.style.display = 'none';
+                messageBtn.textContent = '💌 Послание';
+            }
+        });
+    }
 }
 </script>
 
