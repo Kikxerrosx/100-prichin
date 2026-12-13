@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -21,6 +22,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* =========================================
@@ -33,7 +35,7 @@ body {
     width: 100%;
     height: 100%;
     background: #000;
-    z-index: 9999; /* Поверх всего */
+    z-index: 9999;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -46,7 +48,6 @@ body {
     visibility: hidden;
 }
 
-/* Текст на заставке */
 .intro-text {
     font-size: clamp(24px, 5vw, 40px);
     color: #ff3333;
@@ -60,7 +61,6 @@ body {
     line-height: 1.4;
 }
 
-/* Сердечки, которые падают на заставке */
 .intro-hearts {
     position: absolute;
     width: 100%;
@@ -90,7 +90,6 @@ body {
     100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
 }
 
-/* Кнопка "Открыть" */
 #enter-btn {
     background: transparent;
     color: #ffb3c6;
@@ -119,7 +118,7 @@ body {
 }
 
 /* =========================================
-   ОСНОВНОЙ САЙТ (скрыт до клика)
+   ОСНОВНОЙ САЙТ
    ========================================= */
 #main-content {
     opacity: 0;
@@ -243,6 +242,7 @@ button:hover {
     text-shadow: 0 0 8px #ff0000;
     animation: fly 8s linear infinite;
     z-index: 2;
+    opacity: 0; /* Плавное появление */
 }
 
 @keyframes fly {
@@ -261,6 +261,7 @@ button:hover {
     animation: floatUp linear infinite;
     text-shadow: 0 0 12px red;
     z-index: 1;
+    opacity: 0; /* Плавное появление */
 }
 
 @keyframes floatUp {
@@ -270,7 +271,7 @@ button:hover {
     100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
 }
 
-/* Кнопка послания (как мы делали раньше) */
+/* Кнопка послания */
 .message-container {
     position: fixed;
     bottom: 20px;
@@ -329,6 +330,7 @@ button:hover {
     <div class="intro-hearts" id="intro-hearts"></div>
     <div class="intro-text">
         Дорогой Кирочке...<br>
+        <span style="font-size: 0.6em; color: #ffb3c6;">(нажми, чтобы открыть)</span>
     </div>
     <button id="enter-btn">Открыть ❤️</button>
 </div>
@@ -386,18 +388,13 @@ for (let i = 0; i < 30; i++) {
 
 // Клик по кнопке "Открыть"
 enterBtn.addEventListener('click', () => {
-    // Скрываем заставку
     introScreen.classList.add('hidden');
-    
-    // Показываем основной сайт
     mainContent.classList.add('visible');
-    
-    // Запускаем основной скрипт (сердечки и мыши), который был скрыт
     startMainAnimations();
 });
 
 // ==========================================
-// ОСНОВНОЙ СКРИПТ (Запускается после клика)
+// ОСНОВНОЙ СКРИПТ
 // ==========================================
 function startMainAnimations() {
     const reasons = [
@@ -521,7 +518,7 @@ function startMainAnimations() {
 
     window.showReason();
 
-    // Летающие сердечки
+    // Летающие сердечки (с плавным появлением)
     for (let i = 0; i < 22; i++) {
         let heart = document.createElement("div");
         heart.className = "flying-heart";
@@ -530,10 +527,14 @@ function startMainAnimations() {
         heart.style.animationDuration = (7 + Math.random() * 12) + "s";
         heart.style.animationDelay = Math.random() * 12 + "s";
         heart.style.fontSize = (12 + Math.random() * 20) + "px";
+        
+        heart.style.transition = "opacity 1s";
+        heart.style.opacity = "0";
         document.body.appendChild(heart);
+        setTimeout(() => { heart.style.opacity = "1"; }, 100);
     }
 
-    // Летучие мышки
+    // Летучие мышки (с плавным появлением)
     for (let i = 0; i < 7; i++) {
         let bat = document.createElement("div");
         bat.className = "bat";
@@ -542,10 +543,14 @@ function startMainAnimations() {
         bat.style.top = Math.random() * 90 + "vh";
         bat.style.animationDuration = (6 + Math.random() * 8) + "s";
         bat.style.animationDelay = Math.random() * 5 + "s";
+        
+        bat.style.transition = "opacity 1s";
+        bat.style.opacity = "0";
         document.body.appendChild(bat);
+        setTimeout(() => { bat.style.opacity = "1"; }, 100);
     }
 
-    // Логика для кнопки "Послание"
+    // Кнопка "Послание"
     const messageBtn = document.getElementById('message-btn');
     const loveMessage = document.getElementById('love-message');
 
